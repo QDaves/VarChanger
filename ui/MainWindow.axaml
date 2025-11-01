@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VarChanger.ui.MainWindow"
+        Title="VarChanger" Width="520" Height="280"
+        CanResize="False"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="30">
+
+    <Grid RowDefinitions="30,*">
+        <Grid Grid.Row="0" Background="#2D2D30" ColumnDefinitions="*,Auto,Auto" PointerPressed="titlebar_press">
+            <TextBlock Grid.Column="0" Text="VarChanger" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="White" />
+            <Button Grid.Column="1" Name="btn_minimize" Content="_" Width="46" Height="30" Click="minimize_click"
+                    Background="Transparent" Foreground="White" BorderThickness="0"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+            <Button Grid.Column="2" Name="btn_close" Content="X" Width="46" Height="30" Click="close_click"
+                    Background="Transparent" Foreground="White" BorderThickness="0"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+        </Grid>
+
+        <StackPanel Grid.Row="1" Margin="12" Spacing="6">
+        <Grid ColumnDefinitions="*,Auto,Auto">
+            <TextBox Grid.Column="0" Name="txt_extvars" Watermark="External variables" IsReadOnly="True" Margin="0,0,4,0" FontSize="12" />
+            <Button Grid.Column="1" Name="btn_extvars" Content="Manual File" Click="selectextvars_click" Margin="0,0,4,0" Width="80" FontSize="11" />
+            <Button Grid.Column="2" Name="btn_edit_extvars" Content="Load &amp; Edit" Click="loadedit_extvars_click" Width="80" FontSize="11" />
+        </Grid>
+
+        <Grid ColumnDefinitions="*,Auto,Auto">
+            <TextBox Grid.Column="0" Name="txt_furnidata" Watermark="Furnidata" IsReadOnly="True" Margin="0,0,4,0" FontSize="12" />
+            <Button Grid.Column="1" Name="btn_furnidata" Content="Manual File" Click="selectfurnidata_click" Margin="0,0,4,0" Width="80" FontSize="11" />
+            <Button Grid.Column="2" Name="btn_edit_furnidata" Content="Load &amp; Edit" Click="loadedit_furnidata_click" Width="80" FontSize="11" />
+        </Grid>
+
+        <Grid ColumnDefinitions="*,Auto,Auto">
+            <TextBox Grid.Column="0" Name="txt_productdata" Watermark="Productdata" IsReadOnly="True" Margin="0,0,4,0" FontSize="12" />
+            <Button Grid.Column="1" Name="btn_productdata" Content="Manual File" Click="selectproductdata_click" Margin="0,0,4,0" Width="80" FontSize="11" />
+            <Button Grid.Column="2" Name="btn_edit_productdata" Content="Load &amp; Edit" Click="loadedit_productdata_click" Width="80" FontSize="11" />
+        </Grid>
+
+        <Grid ColumnDefinitions="*,Auto,Auto">
+            <TextBox Grid.Column="0" Name="txt_externaltexts" Watermark="External texts" IsReadOnly="True" Margin="0,0,4,0" FontSize="12" />
+            <Button Grid.Column="1" Name="btn_externaltexts" Content="Manual File" Click="selectexternaltexts_click" Margin="0,0,4,0" Width="80" FontSize="11" />
+            <Button Grid.Column="2" Name="btn_edit_externaltexts" Content="Load &amp; Edit" Click="loadedit_externaltexts_click" Width="80" FontSize="11" />
+        </Grid>
+
+        <Grid ColumnDefinitions="*,Auto,Auto">
+            <TextBox Grid.Column="0" Name="txt_figurepartlist" Watermark="Figure part list" IsReadOnly="True" Margin="0,0,4,0" FontSize="12" />
+            <Button Grid.Column="1" Name="btn_figurepartlist" Content="Manual File" Click="selectfigurepartlist_click" Margin="0,0,4,0" Width="80" FontSize="11" />
+            <Button Grid.Column="2" Name="btn_edit_figurepartlist" Content="Load &amp; Edit" Click="loadedit_figurepartlist_click" Width="80" FontSize="11" />
+        </Grid>
+
+            <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" Spacing="4">
+                    <Button Name="btn_flash" Content="Flash" Click="flash_click" Width="70" FontSize="11"
+                            BorderThickness="1" BorderBrush="#505050" Background="#2D2D30"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+                    <Button Name="btn_unity" Content="Unity" Click="unity_click" Width="70" FontSize="11"
+                            BorderThickness="1" BorderBrush="#505050" Background="#2D2D30"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+                </StackPanel>
+                <Button Grid.Column="1" Name="btn_clear" Content="Clear All" Click="clear_click" Width="100" FontSize="11"
+                        Background="#3D3D3D" BorderThickness="0"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+            </Grid>
+        </StackPanel>
+    </Grid>
+</Window>
